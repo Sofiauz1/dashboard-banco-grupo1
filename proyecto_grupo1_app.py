@@ -765,7 +765,7 @@ with tab2:
                  f'Por compra gastan casi lo mismo (ticket promedio ${mil(tk["Canceló"])} vs ${mil(tk["Sigue"])}): '
                  f'no compran más barato, <span class="marca"><b>compran menos veces</b></span>.')
 
-        _izq, c1, _der = st.columns([1, 2, 1])
+        _izq, c1, _der = st.columns([1, 3, 1])
         c2 = st.container()
         with c1:
             fig = px.violin(d, x="estado", y="Total_Trans_Ct", color="estado", box=True, points=False,
@@ -779,7 +779,7 @@ with tab2:
             for g in ["Sigue", "Canceló"]:
                 c = ROJO if g == "Canceló" else ARENA_OSCURA
                 fig.add_annotation(x=g, y=med[g], text=f"<b>{int(med[g])}</b> mediana", showarrow=True,
-                                   ax=(-62 if g == "Sigue" else 62), ay=0, arrowcolor=c,
+                                   ax=(-50 if g == "Sigue" else 50), ay=0, arrowcolor=c,
                                    xanchor=("right" if g == "Sigue" else "left"),
                                    bgcolor="rgba(255,255,255,0.9)", font=dict(size=14, color=c))
             # Corchete entre las dos medianas: la brecha en transacciones
@@ -792,7 +792,7 @@ with tab2:
                                xanchor="left", xshift=4, showarrow=False, align="left",
                                text=f"<b>−{int(med['Sigue'] - med['Canceló'])}</b>",
                                font=dict(size=20, color=TINTA, family="'Barlow Condensed', " + FUENTE))
-            fig.update_xaxes(title_text="", tickfont=dict(size=15, color=TINTA))
+            fig.update_xaxes(title_text="", tickfont=dict(size=15, color=TINTA), range=[-0.8, 1.8])
             fig.update_yaxes(title="Transacciones en el año")
             estilo(fig, alto=460, titulo=f"Quien cancela usa la tarjeta {pct(menos_ct, 0)} menos",
                    subtitulo="Distribución del número de transacciones en 12 meses")
